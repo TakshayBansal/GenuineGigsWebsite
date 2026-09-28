@@ -10,9 +10,12 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://genuinegigs.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: "GenuineGigs",
   title: { default: "GenuineGigs | Manufacturing Decision & Execution Platform", template: "%s | GenuineGigs" },
   description: "See supply and production risk early, compare practical recovery plans, coordinate approved action, and verify the outcome.",
   alternates: { canonical: "/" },
+  creator: "GenuineGigs",
+  publisher: "GenuineGigs",
   icons: {
     icon: [{ url: "/icon.png", type: "image/png", sizes: "512x512" }],
     apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
@@ -21,6 +24,7 @@ export const metadata: Metadata = {
     title: "GenuineGigs | Manufacturing Decision & Execution Platform",
     description: "From supply and production risk to governed action and verified recovery.",
     type: "website",
+    url: "/",
     siteName: "GenuineGigs",
     images: [{ url: "/product/supply-horizon-current.png", width: 1917, height: 881, alt: "GenuineGigs Supply Horizon planning workspace" }],
   },
@@ -30,12 +34,26 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "GenuineGigs",
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    description: "A manufacturing decision and execution platform connecting supply-chain planning, recovery, procurement, factory operations, governed action, and verified outcomes.",
-    featureList: ["Supply-chain planning", "Predictive intelligence", "Recovery plan comparison", "Procurement execution", "Factory operations", "Governed execution", "Verified outcomes"],
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${siteUrl}/#organization`,
+        name: "GenuineGigs",
+        url: `${siteUrl}/`,
+        logo: `${siteUrl}/icon.png`,
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${siteUrl}/#software`,
+        name: "GenuineGigs",
+        url: `${siteUrl}/`,
+        provider: { "@id": `${siteUrl}/#organization` },
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        description: "A manufacturing decision and execution platform connecting supply-chain planning, recovery, procurement, factory operations, governed action, and verified outcomes.",
+        featureList: ["Supply-chain planning", "Predictive intelligence", "Recovery plan comparison", "Procurement execution", "Factory operations", "Governed execution", "Verified outcomes"],
+      },
+    ],
   };
 
   return (

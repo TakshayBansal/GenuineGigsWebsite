@@ -5,6 +5,8 @@ import { CTASection } from "@/components/CTASection";
 import { HomeMotion } from "@/components/HomeMotion";
 import { ProductFrame } from "@/components/ProductFrame";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://genuinegigs.com";
+
 export const metadata: Metadata = { title:"Manufacturing Decision & Execution Platform", description:"See supply and production risk early, compare practical recovery plans, coordinate approved action, and verify the outcome with GenuineGigs.", alternates:{canonical:"/"} };
 const loop=[
   ["Connect","Bring trusted planning and operational evidence together."], ["Anticipate","See expected and stress demand before uncertainty becomes disruption."], ["Detect","Identify material, supplier, and production exposure by date."], ["Decide","Compare feasible recovery plans and understand the trade-offs."], ["Act","Route approved work into procurement and operations."], ["Verify & Learn","Replan against fresh evidence and preserve what actually worked."]
@@ -19,7 +21,17 @@ const trust=[
   [Database,"System of record stays authoritative","GenuineGigs coordinates decisions above existing systems."], [UserCheck,"Human approval for consequential action","A recommendation is never permission to act."], [FileCheck2,"Evidence stays attached","Facts, assumptions, decisions, and outcomes remain traceable."], [Eye,"Unknown stays unknown","Missing or stale evidence remains a visible confirmation need."], [BadgeCheck,"Recovery must be observed","Completing a task is not proof that the operation recovered."]
 ];
 
-export default function HomePage(){return <HomeMotion>
+export default function HomePage(){
+const websiteStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
+  url: `${siteUrl}/`,
+  name: "GenuineGigs",
+  alternateName: "Genuine Gigs",
+  publisher: { "@id": `${siteUrl}/#organization` },
+};
+return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteStructuredData) }} /><HomeMotion>
   <section className="hero"><div className="shell hero-grid"><div className="hero-copy"><p className="kicker">Manufacturing Decision & Execution Platform</p><h1>Turn factory disruption into a verified recovery plan.</h1><p>GenuineGigs connects demand, materials, suppliers, purchasing, and production so manufacturers can detect risk early, compare practical responses, govern action, and verify recovery.</p><div className="hero-actions"><Link className="primary-link" href="/demo">Book a factory workflow demo <ArrowRight size={17}/></Link><Link className="secondary-link" href="#recovery-workflow">See how recovery works</Link></div></div><div className="hero-proof"><ProductFrame priority src="/product/supply-horizon-current.png" width={1917} height={881} label="Supply Horizon · Active planning view" alt="GenuineGigs Supply Horizon showing material coverage, receipts, shortage windows, and intervention points"/><div className="hero-decision-card"><span>Recovery decision</span><strong>Interplant transfer + resequence</strong><div className="status-row"><span>Evidence ready</span><b>Recommended</b></div></div></div></div></section>
   <div className="proof-strip"><div className="proof-track">{[...Array(2)].flatMap((_,n)=>["Risk by date","Downstream impact","Feasible response","Human approval","Governed execution","Observed recovery"].map(x=><span key={`${n}-${x}`}>{x}<i/></span>))}</div></div>
 
@@ -43,4 +55,4 @@ export default function HomePage(){return <HomeMotion>
 
   <section className="chapter"><div className="shell"><div className="chapter-head"><h2>Start with one workflow, not a transformation program.</h2><p>A focused pilot lets teams validate evidence, decisions, and responsibility before widening system authority.</p></div><div className="pilot-path">{[["Bring the problem","Choose one recurring planning or recovery workflow."],["Map the evidence","Identify the source data and gaps that matter."],["Run in shadow","Compare outputs without changing authoritative systems."],["Validate together","Review decisions with the people who own them."],["Expand carefully","Enable controlled writes only after trust is earned."]].map(([t,c])=><article className="pilot-step" key={t}><h3>{t}</h3><p>{c}</p></article>)}</div></div></section>
   <CTASection/>
-</HomeMotion>}
+</HomeMotion></>}
