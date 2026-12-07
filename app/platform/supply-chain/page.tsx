@@ -1,28 +1,6 @@
 import type { Metadata } from "next";
-import { CardGrid, CTASection, PageHero, Statement, Walkthrough } from "@/components/Blocks";
-
-export const metadata: Metadata = {
-  title: "Supply chain planning and shortage recovery",
-  description: "See which parts run short, when, and which products and customers they hit. Choose fixes that land in time at the lowest landed cost.",
-  alternates: { canonical: "/platform/supply-chain" },
-};
-
-export default function SupplyChainPage() {
-  return <>
-    <PageHero kicker="Supply chain planning" title="Know which parts will run short, when, and what it will hit." text="GenuineGigs plans every part against the customer schedules, stock, BOMs and open orders, dates each shortage, and shows the products and customers it puts at risk. Then it lays out the fixes that can still land in time, cheapest first." shot="horizon" shotLabel="Supply Horizon" />
-    <Walkthrough steps={[
-      { title: "Start with what needs action.", text: "Control Tower ranks shortages by how soon and how deep they are. Hover a count to see exactly which products and customers are affected.", shot: "controlTower", shotLabel: "Control Tower" },
-      { title: "Read one part's whole story.", text: "Each material shows demand, usable stock, open orders, receipts and the customers it serves, on one page.", shot: "material", shotLabel: "Material" },
-      { title: "See what you can build.", text: "Product Readiness shows which finished products can be made in full and which part holds each one back.", shot: "readiness", shotLabel: "Product Readiness" },
-      { title: "Choose a fix that lands in time.", text: "Recovery compares pulling in an open order, expediting, buying from another approved supplier, moving stock between plants, or a mix. Options that can be delivered come first; among those, the lowest landed cost wins.", shot: "recovery", shotLabel: "Recovery" },
-    ]} />
-    <CardGrid tone="soft" title="Also in planning" columns={4} cards={[
-      { title: "Scenario Lab", text: "Test a demand or supply change without touching the live plan." },
-      { title: "Exceptions and Action Center", text: "One queue of what needs a decision, and who owns it." },
-      { title: "BOM checks, alternate parts and end-of-life notices", text: "Catch part problems before they reach a purchase order." },
-      { title: "Lead-time drift", text: "See when a supplier's real lead time moves away from the agreed one." },
-    ]} />
-    <Statement>A shortage stays open until the next plan shows the part covered, not when someone ticks a box.</Statement>
-    <CTASection />
-  </>;
-}
+import { Boxes, Factory, FlaskConical, GitCompare, Network, ShieldAlert } from "lucide-react";
+import { CapabilityPage } from "@/components/CapabilityPage";
+import { shots } from "@/lib/site";
+export const metadata:Metadata={title:"Supply chain planning",description:"See which parts will run short and when, the products and customers at risk, and the fixes that can still land in time.",alternates:{canonical:"/platform/supply-chain"}};
+export default function Page(){return <CapabilityPage kicker="Supply chain planning" title="Know which parts will run short, when, and what it will hit." description="GenuineGigs plans every part against the customer schedules, stock, BOMs and open orders, dates each shortage, and shows the products and customers it puts at risk. Then it lays out the fixes that can still land in time, cheapest first." image={shots.horizon.src} imageWidth={1920} imageHeight={1000} imageAlt={shots.horizon.alt} outcomes={["Every part planned", "Shortages dated", "Products and customers at risk", "Fixes ranked by time and cost", "Closed only when covered"]} sectionTitle="From a shortage to a fix that lands in time." sectionCopy="Start with what needs action, read one part's whole story, see what you can build, and choose a fix that can still be delivered before the shortage starts." capabilities={[{icon:Network,title:"Control Tower",copy:"Ranks shortages by how soon and how deep they are. Hover a count to see exactly which products and customers are affected."},{icon:Boxes,title:"Materials",copy:"Each material shows demand, usable stock, open orders, receipts and the customers it serves, on one page."},{icon:Factory,title:"Product Readiness",copy:"Shows which finished products can be made in full and which part holds each one back."},{icon:GitCompare,title:"Recovery",copy:"Compares pulling in an open order, expediting, buying from another approved supplier, moving stock between plants, or a mix. Options that land in time come first; among those, the lowest landed cost wins."},{icon:FlaskConical,title:"Scenario Lab",copy:"Test a demand or supply change without touching the live plan."},{icon:ShieldAlert,title:"BOM checks and lead-time drift",copy:"Catch part problems, alternate parts and end-of-life notices before a purchase order, and see when a supplier's real lead time drifts."}]} proofTitle="A shortage stays open until the next plan shows the part covered." proofCopy="Not when someone ticks a box. Every fix is checked against the next plan, so a case closes only when the delivery really covers the need." workflow={["Customer schedule is published", "Every part is replanned", "Each shortage is dated", "Products and customers at risk are shown", "Fixes are compared by time and cost", "The buyer acts on the chosen fix", "The next plan shows the part covered"]}/>}

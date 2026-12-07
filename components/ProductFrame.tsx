@@ -1,13 +1,10 @@
 import Image from "next/image";
-import { shots, type ShotKey } from "@/lib/site";
 
-/** A product screenshot in a quiet browser frame. All screens are captured at 1920 × 1000 from the synthetic test workspace. */
-export function ProductFrame({ shot, label, priority = false }: { shot: ShotKey; label: string; priority?: boolean }) {
-  const { src, alt } = shots[shot];
+export function ProductFrame({ src, alt, label, priority = false, width = 1672, height = 941 }: { src: string; alt: string; label?: string; priority?: boolean; width?: number; height?: number }) {
   return (
-    <figure className="product-frame">
-      <div className="frame-bar" aria-hidden="true"><span className="frame-dots"><i /><i /><i /></span><span className="frame-label">{label}</span></div>
-      <Image src={src} alt={alt} width={1920} height={1000} priority={priority} quality={88} sizes="(max-width: 900px) 96vw, 1200px" />
-    </figure>
+    <div className="product-frame">
+      <div className="frame-bar"><div className="frame-dots"><i /><i /><i /></div><span>{label || "GenuineGigs workspace"}</span><b>LIVE WORKSPACE</b></div>
+      <Image src={src} alt={alt} width={width} height={height} priority={priority} quality={90} sizes="(max-width: 900px) 96vw, 1180px" />
+    </div>
   );
 }

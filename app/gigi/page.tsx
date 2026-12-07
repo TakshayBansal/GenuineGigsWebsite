@@ -1,27 +1,6 @@
 import type { Metadata } from "next";
-import { CardGrid, CTASection, PageHero, Statement, Walkthrough } from "@/components/Blocks";
-
-export const metadata: Metadata = {
-  title: "Gigi, the AI assistant for manufacturing",
-  description: "Ask about schedules, shortages, orders and suppliers. Answers link every figure to its record; changes wait for a person.",
-  alternates: { canonical: "/gigi" },
-};
-
-export default function GigiPage() {
-  return <>
-    <PageHero kicker="Gigi, the AI assistant" title="Ask Gigi anything about your factory." text="Gigi reads across schedules, plans, stock, orders, suppliers and factory mail to answer the question you actually have. It follows up where the answer leads, shows where every figure came from, and suggests what to do next." shot="gigiAnswer" shotLabel="Gigi · What problems might the latest customer schedule cause?" />
-    <CardGrid title="What Gigi does" columns={3} cards={[
-      { title: "Knows where you are.", text: "Ask about 'this part' or 'this order' and Gigi uses the page you're on." },
-      { title: "Reads the whole product.", text: "Planning, procurement, suppliers, customer schedules and mail intake, in one answer." },
-      { title: "Shows its working.", text: "Every figure links to its record, and figures are checked against the data before you see them." },
-      { title: "Answers as it thinks.", text: "Answers appear word by word, with the steps Gigi is taking." },
-      { title: "Suggests, never acts alone.", text: "Gigi can prepare an order change or a supplier email; a person confirms it first." },
-      { title: "Respects each role.", text: "Gigi sees only what the person asking may see. Where a role hides prices, so does Gigi." },
-    ]} />
-    <Walkthrough id="daily-brief" title="Every morning" steps={[
-      { title: "A short brief to start the day.", text: "Each person starts the day with a short brief: what changed overnight, what needs them, and the buyer actions waiting.", shot: "gigiBrief", shotLabel: "Gigi · Brief" },
-    ]} />
-    <Statement>Gigi is part of every screen, not a separate chat window.</Statement>
-    <CTASection />
-  </>;
-}
+import { FileCheck2, Layers, MapPin, MessageSquareText, ShieldCheck, UserCheck } from "lucide-react";
+import { CapabilityPage } from "@/components/CapabilityPage";
+import { shots } from "@/lib/site";
+export const metadata:Metadata={title:"Gigi, the AI assistant",description:"Ask Gigi anything about your factory. It reads schedules, plans, orders, suppliers and factory mail, shows where every figure came from, and suggests what to do next.",alternates:{canonical:"/gigi"}};
+export default function Page(){return <CapabilityPage kicker="Gigi, the AI assistant" title="Ask Gigi anything about your factory." description="Gigi reads across schedules, plans, stock, orders, suppliers and factory mail to answer the question you actually have. It follows up where the answer leads, shows where every figure came from, and suggests what to do next." image={shots.gigiAnswer.src} imageWidth={1920} imageHeight={1000} imageAlt={shots.gigiAnswer.alt} outcomes={["Knows the page you're on", "Reads the whole product", "Shows its working", "Suggests, never acts alone", "Respects each role"]} sectionTitle="What Gigi does." sectionCopy="Each person also starts the day with a short brief from Gigi: what changed overnight, what needs them, and the buyer actions waiting." capabilities={[{icon:MapPin,title:"Knows where you are",copy:"Ask about 'this part' or 'this order' and Gigi uses the page you're on."},{icon:Layers,title:"Reads the whole product",copy:"Planning, procurement, suppliers, customer schedules and mail intake, in one answer."},{icon:FileCheck2,title:"Shows its working",copy:"Every figure links to its record, and figures are checked against the data before you see them."},{icon:MessageSquareText,title:"Answers as it thinks",copy:"Answers appear word by word, with the steps Gigi is taking."},{icon:UserCheck,title:"Suggests, never acts alone",copy:"Gigi can prepare an order change or a supplier email; a person confirms it first."},{icon:ShieldCheck,title:"Respects each role",copy:"Gigi sees only what the person asking may see. Where a role hides prices, so does Gigi."}]} proofTitle="Gigi is part of every screen, not a separate chat window." proofCopy="Ask on any page and Gigi starts from what you are looking at, reads the records it needs, and links every figure in its answer back to where it came from." workflow={["You ask on any page", "Gigi reads the records it needs", "It follows up where the answer leads", "Every figure is checked against the data", "The answer links each figure to its record", "A person confirms any suggested change"]}/>}

@@ -1,34 +1,6 @@
 import type { Metadata } from "next";
-import { CardGrid, CTASection, PageHero, Statement } from "@/components/Blocks";
-import { Loop } from "@/components/Loop";
-import { productPages } from "@/lib/site";
-
-export const metadata: Metadata = {
-  title: "Product overview",
-  description: "One system from customer schedule to supplier delivery: demand, planning, suppliers, procurement and mail intake.",
-  alternates: { canonical: "/platform" },
-};
-
-const roles = [
-  { title: "Planners", text: "Publish the month's schedules and work the replan." },
-  { title: "Buyers", text: "Act on a single list of what to order, change or chase." },
-  { title: "Purchase managers", text: "Approve awards and changes, and see where money goes." },
-  { title: "Plant managers", text: "See what is at risk this month and who is on it." },
-  { title: "Admins", text: "Set roles, connect data and choose what runs automatically." },
-];
-
-export default function OverviewPage() {
-  return <>
-    <PageHero kicker="Product overview" title="One picture of the factory, from customer schedule to supplier delivery." text="Schedules, stock, BOMs, open orders, supplier replies and receipts live in one place. When one of them changes, the plan, the suppliers' asks and the buyers' work change with it." shot="home" shotLabel="Home" />
-    <section className="section" id="how-it-works">
-      <div className="shell split loop-split">
-        <div className="split-copy"><h2>Every change goes round the same loop.</h2><p>Mail and files bring in the customer&apos;s schedule. The plan works out what each part needs. Suppliers and buyers act on it, and their confirmations and receipts feed the next plan. Gigi reads every step, so any question has an answer.</p></div>
-        <Loop />
-      </div>
-    </section>
-    <CardGrid tone="soft" title="Five parts, one system." cards={productPages.map(page => ({ title: page.label, text: page.card, href: page.href }))} columns={5} />
-    <CardGrid title="Who uses it" cards={roles} columns={5} />
-    <Statement>Each person opens GenuineGigs to their own work, not a wall of dashboards.</Statement>
-    <CTASection />
-  </>;
-}
+import { CalendarRange, Mail, Network, ShoppingCart, Sparkles, Users } from "lucide-react";
+import { CapabilityPage } from "@/components/CapabilityPage";
+import { shots } from "@/lib/site";
+export const metadata:Metadata={title:"Platform overview",description:"One system from a customer's schedule to the supplier's delivery: planning, customer schedules, suppliers, procurement and mail intake, with Gigi across all of it.",alternates:{canonical:"/platform"}};
+export default function Page(){return <CapabilityPage kicker="Platform overview" title="One picture of the factory, from customer schedule to supplier delivery." description="Schedules, stock, BOMs, open orders, supplier replies and receipts live in one place. When one of them changes, the plan, the suppliers' asks and the buyers' work change with it." image={shots.controlTower.src} imageWidth={1920} imageHeight={1000} imageAlt={shots.controlTower.alt} outcomes={["Customer schedules read", "Every part planned", "Suppliers asked", "Buyers act", "Gigi across all of it"]} sectionTitle="Five parts, one system." sectionCopy="Each person opens GenuineGigs to their own work, not a wall of dashboards: planners publish the month's schedules and work the replan, buyers act on one list, purchase managers approve, plant managers see what is at risk, and admins set roles and connect data." capabilities={[{icon:Network,title:"Supply chain planning",copy:"See which parts run short, when, and who it affects."},{icon:CalendarRange,title:"Customer schedules and demand",copy:"Check each customer's schedule against what they really pick up."},{icon:Users,title:"Suppliers",copy:"Ask suppliers, read their replies, learn what they can deliver."},{icon:ShoppingCart,title:"Procurement",copy:"Every planning decision becomes a buyer's action, from RFQ to invoice."},{icon:Mail,title:"Mail intake",copy:"Turn the factory's email and attachments into data."},{icon:Sparkles,title:"Gigi, the AI assistant",copy:"Ask about anything in the factory and get an answer you can check."}]} proofTitle="Every change goes round the same loop." proofCopy="Mail and files bring in the customer's schedule. The plan works out what each part needs. Suppliers and buyers act on it, and their confirmations and receipts feed the next plan. Gigi reads every step, so any question has an answer." workflow={["Mail and files bring in the customer's schedule", "The plan works out what each part needs", "Shortages are dated with who they hit", "Suppliers are asked what they can deliver", "Buyers act on the changes", "Confirmations and receipts feed the next plan"]}/>}

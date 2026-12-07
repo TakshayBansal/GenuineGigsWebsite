@@ -1,25 +1,6 @@
 import type { Metadata } from "next";
-import { CTASection, PageHero, Statement, Walkthrough } from "@/components/Blocks";
-
-export const metadata: Metadata = {
-  title: "Customer schedules and monthly replanning",
-  description: "Learn each customer's real pickup pattern, flag unrealistic schedule lines, and replan the month part by part.",
-  alternates: { canonical: "/platform/demand" },
-};
-
-export default function DemandPage() {
-  return <>
-    <PageHero kicker="Customer schedules and demand" title="Plan from the schedule your customer will actually pick up." text="Customer schedules overstate some months and understate others, and every customer does it differently. GenuineGigs learns each customer's pattern and flags the lines that look unrealistic before they drive your orders." shot="schedules" shotLabel="Customer schedules" />
-    <Walkthrough steps={[
-      { title: "Every schedule is a version.", text: "Each month's schedule is kept as its own version, so you can see exactly what changed, line by line, and nothing overwrites history." },
-      { title: "Lines you shouldn't trust are flagged.", text: "GenuineGigs learns, per customer, how much of what they schedule they really pick up, and allows for the season. A line far above that pattern is flagged with the usual range.", shot: "scheduleChange", shotLabel: "What changed" },
-      { title: "The month is replanned.", text: "Publish the schedule and Monthly Replan works out, per part, what to pull in, push out, cancel or newly order. Planners review the proposals before anything goes out.", shot: "replanReview", shotLabel: "Monthly Replan · Buyer review" },
-      { title: "Suppliers get their new schedule.", text: "Once approved, each supplier receives its revised schedule by email. Their reply comes back into the next plan." },
-    ]} />
-    <Walkthrough id="forecasts" title="Look beyond the published schedule." steps={[
-      { title: "Forecasts with a range.", text: "Demand forecasts show an expected and a high case, with how accurate past forecasts were, so planners can test a stress month without changing the approved plan." },
-    ]} />
-    <Statement>The approved schedule stays the plan. Flags and forecasts inform it; they never quietly replace it.</Statement>
-    <CTASection />
-  </>;
-}
+import { CalendarRange, Flag, History, Send, TrendingUp, UserCheck } from "lucide-react";
+import { CapabilityPage } from "@/components/CapabilityPage";
+import { shots } from "@/lib/site";
+export const metadata:Metadata={title:"Customer schedules and monthly replanning",description:"Learn each customer's real pickup pattern, flag unrealistic schedule lines, and replan the month part by part.",alternates:{canonical:"/platform/demand"}};
+export default function Page(){return <CapabilityPage kicker="Customer schedules and demand" title="Plan from the schedule your customer will actually pick up." description="Customer schedules overstate some months and understate others, and every customer does it differently. GenuineGigs learns each customer's pattern and flags the lines that look unrealistic before they drive your orders." image={shots.scheduleChange.src} imageWidth={1920} imageHeight={1000} imageAlt={shots.scheduleChange.alt} outcomes={["Every schedule kept as a version", "Pickup pattern learnt per customer", "Unrealistic lines flagged", "Month replanned part by part", "Suppliers get revised schedules"]} sectionTitle="Know which schedule lines to trust." sectionCopy="Each new schedule is compared with the last one and with what the customer really picks up, then the month is replanned and reviewed before anything reaches a supplier." capabilities={[{icon:History,title:"Every schedule is a version",copy:"Each month's schedule is kept as its own version, so you can see exactly what changed, line by line, and nothing overwrites history."},{icon:Flag,title:"Lines you shouldn't trust are flagged",copy:"GenuineGigs learns, per customer, how much of what they schedule they really pick up, and allows for the season. A line far above that pattern is flagged with the usual range."},{icon:CalendarRange,title:"The month is replanned",copy:"Publish the schedule and Monthly Replan works out, per part, what to pull in, push out, cancel or newly order."},{icon:UserCheck,title:"Buyers review first",copy:"Planners and buyers review the proposals before anything goes out."},{icon:Send,title:"Suppliers get their new schedule",copy:"Once approved, each supplier receives its revised schedule by email. Their reply comes back into the next plan."},{icon:TrendingUp,title:"Forecasts with a range",copy:"Demand forecasts show an expected and a high case, with how accurate past forecasts were, so planners can test a stress month without changing the approved plan."}]} proofTitle="The approved schedule stays the plan." proofCopy="Flags and forecasts inform it; they never quietly replace it." workflow={["Schedule arrives by mail or upload", "Each line is checked against the customer's pattern", "The planner publishes the schedule", "Monthly Replan proposes order changes", "Buyers approve the changes", "Suppliers receive their revised schedule", "Their replies feed the next plan"]}/>}
