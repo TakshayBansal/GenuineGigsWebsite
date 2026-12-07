@@ -1,5 +1,28 @@
 import type { Metadata } from "next";
-import { BadgeCheck, FileSearch, GitCompare, Receipt, Scale, Workflow } from "lucide-react";
-import { CapabilityPage } from "@/components/CapabilityPage";
-export const metadata:Metadata={title:"Manufacturing Procurement Execution",description:"Carry approved manufacturing recovery decisions through sourcing, purchasing, acknowledgement, receipt, inspection, and replanning.",alternates:{canonical:"/platform/procurement"}};
-export default function Page(){return <CapabilityPage kicker="Procurement Execution" title="When planning decides, procurement should not start from zero." description="Carry an authorized expedite, alternate-source, or split-supply decision into structured sourcing and purchasing work—then connect acknowledgement, receipt, and inspection back to the recovery case." image="/product/modules/procurement.png" imageWidth={1568} imageHeight={1003} imageAlt="GenuineGigs Procurement workspace with requirements, approvals, purchasing, and inbound work" outcomes={["Requirement to sourcing","Quotation normalization","Negotiation and approval","PO and acknowledgement","Receipt-level traceability"]} sectionTitle="One purchasing story from operational need to verified receipt." sectionCopy="Source evidence, commercial reasoning, approval, supplier response, inbound events, and quality outcomes stay connected to the material risk that started the work." capabilities={[{icon:Workflow,title:"Structured requirement",copy:"Begin with the authorized operational context, quantities, dates, and constraints."},{icon:FileSearch,title:"Quotation intelligence",copy:"Extract and normalize commercial terms while preserving source evidence."},{icon:Scale,title:"Decision-grade comparison",copy:"Compare cost, timing, reliability, quality, risk, and policy—not unit price alone."},{icon:GitCompare,title:"Negotiation context",copy:"Keep revisions, questions, concessions, and unresolved terms linked."},{icon:BadgeCheck,title:"Explicit authority",copy:"People and policy approve consequential supplier and purchase-order actions."},{icon:Receipt,title:"Inbound outcome",copy:"Connect acknowledgement, gate, stores, inspection, invoice exceptions, and receipt to replanning."}]} proofTitle="Recovery decision in. Verified supply outcome back." proofCopy="Procurement becomes part of the closed operational loop instead of a parallel application with its own interpretation of urgency." workflow={["Material risk is detected","Recovery plan chooses a supply action","Decision is authorized","Sourcing and purchasing execute","Supplier acknowledges","Receipt and inspection update evidence","Planning recalculates","Recovery is verified"]}/>}
+import { CardGrid, CTASection, PageHero, Statement, Walkthrough } from "@/components/Blocks";
+
+export const metadata: Metadata = {
+  title: "Procurement connected to planning",
+  description: "Every planning decision becomes a buyer action, from RFQ and approval to purchase order, receipt and invoice match.",
+  alternates: { canonical: "/platform/procurement" },
+};
+
+export default function ProcurementPage() {
+  return <>
+    <PageHero kicker="Procurement" title="Every planning decision lands with the buyer who has to act on it." text="When planning pulls in an order, pushes one out or needs a new one, the part's buyer gets it as a clear action: what to change, with which supplier, by when. From there, sourcing, approval, the purchase order, delivery and the invoice all stay linked to the reason it started." shot="buyerActions" shotLabel="Buyer actions" />
+    <Walkthrough steps={[
+      { title: "One list of what to do.", text: "Buyer actions gathers every order to place, change or chase, from planning, recovery and the monthly replan, with its value at stake. The part's named buyer gets it; otherwise it goes to the team queue." },
+      { title: "Source and compare properly.", text: "Send RFQs, read quotations straight from the supplier's documents, and compare on landed cost, lead time and supplier record, not unit price alone." },
+      { title: "Approve by your rules.", text: "Your approval rules decide who signs off which awards and orders. Nothing is sent to a supplier without that approval.", shot: "approvals", shotLabel: "Approvals" },
+      { title: "Follow it to the invoice.", text: "Supplier acceptance, gate entry, stores receipt, quality inspection and the invoice match against the order are tracked in one place. Price differences are caught before payment." },
+    ]} />
+    <CardGrid tone="soft" title="Also in procurement" columns={4} cards={[
+      { title: "Spend and price history", text: "See where money goes and how prices move." },
+      { title: "Supplier watch", text: "Be warned when a supplier's behaviour changes." },
+      { title: "Planned orders", text: "See the orders the plan will need before they are due." },
+      { title: "Outbox", text: "Every update bound for your ERP waits for approval, then is recorded once sent." },
+    ]} />
+    <Statement>When a supplier accepts or delivers, the plan updates. Procurement and planning never work from two versions of the truth.</Statement>
+    <CTASection />
+  </>;
+}

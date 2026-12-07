@@ -1,5 +1,27 @@
 import type { Metadata } from "next";
-import { BadgeCheck, CircleSlash, FileQuestion, MessageSquareText, Search, ShieldCheck } from "lucide-react";
-import { CapabilityPage } from "@/components/CapabilityPage";
-export const metadata:Metadata={title:"Gigi | Evidence-Grounded AI for Manufacturing",description:"Monitor operational change, review active manufacturing attention, receive grounded briefings, follow commitments, and ask questions in context.",alternates:{canonical:"/gigi"}};
-export default function Page(){return <CapabilityPage kicker="Gigi Manufacturing Companion" title="Already watching. Ready when you need context." description="Gigi monitors operational change, brings forward cases that need attention, prepares grounded briefings and plans, follows commitments, and answers questions within the manufacturing context your team is already working in." image="/product/gigi-active-companion.png" imageWidth={1917} imageHeight={881} imageAlt="Gigi active manufacturing companion showing monitored material-shortage cases, attention, briefing, plan, commitments, and contextual questions" outcomes={["Watch operational change","Prioritize attention","Prepare grounded briefs","Follow commitments","Answer in context"]} sectionTitle="A companion for the work already happening." sectionCopy="Gigi stays connected to active cases and operational evidence. It helps people understand what needs attention and continue the work without becoming a separate generic chat destination." capabilities={[{icon:Search,title:"Watch",copy:"Monitor cases, decision deadlines, actions, and recovery evidence for meaningful change."},{icon:MessageSquareText,title:"Bring attention",copy:"Surface operational warnings that remain active even after a notification is closed."},{icon:FileQuestion,title:"Prepare the brief",copy:"Organize the current evidence and open questions around the work that needs review."},{icon:BadgeCheck,title:"Follow commitments",copy:"Keep agreed actions and their operational context visible through the recovery cycle."},{icon:ShieldCheck,title:"Answer in context",copy:"Respond from the active home, case, plan, or commitment context with evidence governance visible."},{icon:CircleSlash,title:"Preserve authority",copy:"Gigi does not bypass feasibility, permissions, or approval for consequential action."}]} proofTitle="Context stays with the case." proofCopy="Gigi can move from monitoring attention to answering a specific material question while the recovery plan and supporting evidence remain visible to the user." workflow={["Operational change is monitored","Attention is prioritized","The current case provides context","Evidence supports the response","A brief or plan is prepared","Commitments remain visible","Authorized people decide"]}/>}
+import { CardGrid, CTASection, PageHero, Statement, Walkthrough } from "@/components/Blocks";
+
+export const metadata: Metadata = {
+  title: "Gigi, the AI assistant for manufacturing",
+  description: "Ask about schedules, shortages, orders and suppliers. Answers link every figure to its record; changes wait for a person.",
+  alternates: { canonical: "/gigi" },
+};
+
+export default function GigiPage() {
+  return <>
+    <PageHero kicker="Gigi, the AI assistant" title="Ask Gigi anything about your factory." text="Gigi reads across schedules, plans, stock, orders, suppliers and factory mail to answer the question you actually have. It follows up where the answer leads, shows where every figure came from, and suggests what to do next." shot="gigiAnswer" shotLabel="Gigi · What problems might the latest customer schedule cause?" />
+    <CardGrid title="What Gigi does" columns={3} cards={[
+      { title: "Knows where you are.", text: "Ask about 'this part' or 'this order' and Gigi uses the page you're on." },
+      { title: "Reads the whole product.", text: "Planning, procurement, suppliers, customer schedules and mail intake, in one answer." },
+      { title: "Shows its working.", text: "Every figure links to its record, and figures are checked against the data before you see them." },
+      { title: "Answers as it thinks.", text: "Answers appear word by word, with the steps Gigi is taking." },
+      { title: "Suggests, never acts alone.", text: "Gigi can prepare an order change or a supplier email; a person confirms it first." },
+      { title: "Respects each role.", text: "Gigi sees only what the person asking may see. Where a role hides prices, so does Gigi." },
+    ]} />
+    <Walkthrough id="daily-brief" title="Every morning" steps={[
+      { title: "A short brief to start the day.", text: "Each person starts the day with a short brief: what changed overnight, what needs them, and the buyer actions waiting.", shot: "gigiBrief", shotLabel: "Gigi · Brief" },
+    ]} />
+    <Statement>Gigi is part of every screen, not a separate chat window.</Statement>
+    <CTASection />
+  </>;
+}

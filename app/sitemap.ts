@@ -1,5 +1,9 @@
 import type { MetadataRoute } from "next";
+import { sitePages, siteUrl } from "@/lib/site";
+
+/** The date the site's text last changed. Update it when pages change, so search engines see a real date rather than every visit's. */
+const lastModified = new Date("2026-12-07");
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://genuinegigs.com";
-  return ["", "/platform", "/platform/supply-chain", "/platform/predictive-intelligence", "/platform/recovery-intelligence", "/platform/procurement", "/platform/operations", "/gigi", "/integrations", "/security-governance", "/about", "/demo"].map((path) => ({ url:`${base}${path}`, lastModified:new Date(), changeFrequency:path ? "monthly" : "weekly", priority:path ? .8 : 1 }));
+  return sitePages.map(path => ({ url: `${siteUrl}${path}`, lastModified, changeFrequency: "monthly", priority: path ? 0.8 : 1 }));
 }

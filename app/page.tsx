@@ -1,58 +1,119 @@
 import type { Metadata } from "next";
-import { ArrowRight, BadgeCheck, Database, Eye, FileCheck2, ShieldCheck, UserCheck } from "lucide-react";
+import { ArrowRight, FileSpreadsheet, Mail, Database, Cpu } from "lucide-react";
 import Link from "next/link";
-import { CTASection } from "@/components/CTASection";
-import { HomeMotion } from "@/components/HomeMotion";
+import { CTASection, Walkthrough } from "@/components/Blocks";
 import { ProductFrame } from "@/components/ProductFrame";
+import { Reveal } from "@/components/Reveal";
+import { siteUrl } from "@/lib/site";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://genuinegigs.com";
-
-export const metadata: Metadata = { title:"Manufacturing Decision & Execution Platform", description:"See supply and production risk early, compare practical recovery plans, coordinate approved action, and verify the outcome with GenuineGigs.", alternates:{canonical:"/"} };
-const loop=[
-  ["Connect","Bring trusted planning and operational evidence together."], ["Anticipate","See expected and stress demand before uncertainty becomes disruption."], ["Detect","Identify material, supplier, and production exposure by date."], ["Decide","Compare feasible recovery plans and understand the trade-offs."], ["Act","Route approved work into procurement and operations."], ["Verify & Learn","Replan against fresh evidence and preserve what actually worked."]
-];
-const workflow=[
-  ["Receipt moves","Updated supply is reconciled with current inventory, demand, and BOM requirements.","/product/supply-control-tower.png","Supply Chain Control Tower prioritizing critical material exposure"],
-  ["Impact becomes visible","The future breach is dated and linked to affected products, work orders, and commitments.","/product/supply-horizon-current.png","Supply Horizon showing dated material coverage, receipts, and shortage windows"],
-  ["Responses are compared","Expedite, transfer, alternate-source, allocation, and resequencing choices share one planning snapshot.","/product/material-plan-forecast.png","Material planning view comparing approved, expected, and stress demand"],
-  ["Action is governed","An authorized person reviews the recommended recovery plan, its alternatives, evidence, and remaining constraints before structured work moves into execution.","/product/action-center-recovery-plans.png","Action Center comparing a recommended recovery plan with alternative plans, decision scores, evidence readiness, protection, exposure, and time to effect"],
-];
-const trust=[
-  [Database,"System of record stays authoritative","GenuineGigs coordinates decisions above existing systems."], [UserCheck,"Human approval for consequential action","A recommendation is never permission to act."], [FileCheck2,"Evidence stays attached","Facts, assumptions, decisions, and outcomes remain traceable."], [Eye,"Unknown stays unknown","Missing or stale evidence remains a visible confirmation need."], [BadgeCheck,"Recovery must be observed","Completing a task is not proof that the operation recovered."]
-];
-
-export default function HomePage(){
-const websiteStructuredData = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": `${siteUrl}/#website`,
-  url: `${siteUrl}/`,
-  name: "GenuineGigs",
-  alternateName: "Genuine Gigs",
-  publisher: { "@id": `${siteUrl}/#organization` },
+export const metadata: Metadata = {
+  title: { absolute: "GenuineGigs · Supply chain planning and procurement for manufacturers" },
+  description: "Turn changing customer schedules into a dated plan, supplier commitments and buyer actions, with an AI assistant across all of it.",
+  alternates: { canonical: "/" },
 };
-return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteStructuredData) }} /><HomeMotion>
-  <section className="hero"><div className="shell hero-grid"><div className="hero-copy"><p className="kicker">Manufacturing Decision & Execution Platform</p><h1>Turn factory disruption into a verified recovery plan.</h1><p>GenuineGigs connects demand, materials, suppliers, purchasing, and production so manufacturers can detect risk early, compare practical responses, govern action, and verify recovery.</p><div className="hero-actions"><Link className="primary-link" href="/demo">Book a factory workflow demo <ArrowRight size={17}/></Link><Link className="secondary-link" href="#recovery-workflow">See how recovery works</Link></div></div><div className="hero-proof"><ProductFrame priority src="/product/supply-horizon-current.png" width={1917} height={881} label="Supply Horizon · Active planning view" alt="GenuineGigs Supply Horizon showing material coverage, receipts, shortage windows, and intervention points"/><div className="hero-decision-card"><span>Recovery decision</span><strong>Interplant transfer + resequence</strong><div className="status-row"><span>Evidence ready</span><b>Recommended</b></div></div></div></div></section>
-  <div className="proof-strip"><div className="proof-track">{[...Array(2)].flatMap((_,n)=>["Risk by date","Downstream impact","Feasible response","Human approval","Governed execution","Observed recovery"].map(x=><span key={`${n}-${x}`}>{x}<i/></span>))}</div></div>
 
-  <section className="chapter problem"><div className="shell"><div className="chapter-head"><h2>Your factory does not need another dashboard. It needs a coordinated response.</h2><p>Shortages, supplier delays, demand changes, quality holds, and production constraints cross functions. Their evidence is spread across systems while the response is rebuilt through spreadsheets, calls, and follow-ups.</p></div><div className="comparison"><div className="compare-side"><p className="kicker">Today</p><h3>Signals appear. Coordination starts again.</h3><div className="flow-line">{["ERP + Excel","Manual reconciliation","Alert","Calls and messages","Disconnected action","Uncertain outcome"].map(x=><span key={x}>{x}</span>)}</div></div><div className="compare-side"><p className="kicker">With GenuineGigs</p><h3>One path from evidence to outcome.</h3><div className="flow-line">{["Trusted context","Risk + impact","Recovery choices","Approval","Execution","Verified outcome"].map(x=><span key={x}>{x}</span>)}</div></div></div></div></section>
+const strip = ["Schedule received", "Plan redone", "Shortages dated", "Suppliers asked", "Buyer acts", "Delivery confirmed"];
 
-  <section className="chapter"><div className="shell"><div className="chapter-head"><h2>One operating loop from signal to verified recovery.</h2><p>Visibility is only the beginning. GenuineGigs keeps the planning view, operational impact, decision, work, and fresh evidence connected until recovery holds.</p></div><div className="loop-grid">{loop.map(([title,copy],i)=><article className="loop-card" key={title}><span>{i+1}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></div></section>
+const steps = [
+  { title: "The schedule arrives.", text: "Mail intake reads the customer's email and attachment, or you upload the file. Each line is checked against what this customer usually picks up, so an inflated line is flagged before it drives orders.", shot: "scheduleChange", shotLabel: "Customer schedules" },
+  { title: "The plan is redone.", text: "Monthly Replan works out, part by part, what to pull in, push out or newly order, and dates every shortage.", shot: "replan", shotLabel: "Monthly Replan" },
+  { title: "You see who it hits.", text: "Every short part shows the products and customers it puts at risk.", shot: "material", shotLabel: "Material" },
+  { title: "Suppliers are asked.", text: "Questions go to suppliers by email, replies are read and sorted, and a weekly check learns what each supplier can really deliver.", shot: "communications", shotLabel: "Communications" },
+  { title: "The buyer acts.", text: "Each decision lands in the right buyer's action list, with the supplier who can deliver first and costs least.", shot: "buyerActions", shotLabel: "Buyer actions" },
+  { title: "The plan confirms it.", text: "Supplier confirmations and receipts feed the next plan. A case closes only when that plan shows the part is covered.", shot: "horizon", shotLabel: "Supply Horizon" },
+] as const;
 
-  <section id="recovery-workflow" className="chapter workflow"><div className="shell workflow-grid"><div className="workflow-copy"><p className="kicker">Supplier-delay workflow</p><h2>A supplier delay is not just a supplier problem.</h2><p>Follow one changed receipt across planning, exposure, decision, approval, execution, and stable recovery.</p></div><div className="workflow-steps">{workflow.map(([title,copy,image,alt],i)=><article className="workflow-step" key={title}><span>{String(i+1).padStart(2,"0")}</span><div><h3>{title}</h3><p>{copy}</p><div className="scroll-image"><ProductFrame src={image} width={1917} height={877} label={title} alt={alt}/></div></div></article>)}</div></div></section>
+const questions = ["What problems might the latest customer schedule cause?", "Which suppliers haven't confirmed next week's quantities?", "Why is this part short in March?"];
 
-  <section className="chapter"><div className="shell predict-grid"><div className="predict-copy"><p className="kicker">Planning truth + predictive intelligence</p><h2>Make uncertainty operational.</h2><p>Expected demand helps teams plan. Stress demand helps them test resilience. Neither silently becomes operational truth. Authorized planners review scenarios, understand material consequences, and publish the approved planning view.</p><div className="evidence-list"><span>Expected range stays visible</span><span>Stress case shows material consequences</span><span>Approved plan remains authoritative</span></div><Link className="text-arrow" href="/platform/predictive-intelligence">Explore predictive intelligence <ArrowRight size={15}/></Link></div><div className="scroll-image"><ProductFrame src="/product/predictive-intelligence.png" width={1917} height={877} label="Predictive Intelligence · Active outlook" alt="Predictive Intelligence view with demand probability range and model-health evidence"/></div></div></section>
+const sources = [
+  { icon: FileSpreadsheet, title: "Excel and CSV files" },
+  { icon: Mail, title: "Factory mail" },
+  { icon: Database, title: "ERP connections" },
+  { icon: Cpu, title: "Machine data" },
+];
 
-  <section className="chapter recovery"><div className="shell"><div className="chapter-head"><h2>From shortage alert to executable choices.</h2><p>Compare materially different responses against the same planning snapshot. See protection, remaining exposure, time to effect, constraints, and evidence readiness before action.</p></div><div className="plan-grid"><article className="plan-card"><span>Plan A</span><h3>Expedite + split receipt</h3><p>Protect the earliest work order while the balance follows on the confirmed lane.</p><div className="plan-metrics"><div><small>Protection</small><strong>Near-term build</strong></div><div><small>Constraint</small><strong>Premium freight</strong></div></div></article><article className="plan-card recommended"><span>Recommended plan</span><h3>Transfer + resequence</h3><p>Move usable stock from a sister plant and protect the highest-priority commitment first.</p><div className="plan-metrics"><div><small>Time to effect</small><strong>2 working days</strong></div><div><small>Evidence</small><strong>Ready to review</strong></div></div><div className="recommendation"><strong>Why this plan:</strong> earlier protection with known inventory and no supplier-qualification dependency.</div></article><article className="plan-card"><span>Plan C</span><h3>Alternate source + allocation</h3><p>Qualify a secondary source while available stock is allocated to critical demand.</p><div className="plan-metrics"><div><small>Remaining risk</small><strong>Qualification lead</strong></div><div><small>Side effect</small><strong>Lower-priority delay</strong></div></div></article></div></div></section>
+const controls = [
+  "A suggestion is never an order: purchase changes wait for a person.",
+  "Your admin decides what each role sees and does, including prices.",
+  "Every figure links back to its source record.",
+  "Automatic supplier emails start only when an admin turns them on, with a weekly limit and an emergency stop.",
+  "Each workspace's data is kept separate from every other.",
+];
 
-  <section className="chapter"><div className="shell"><div className="chapter-head"><h2>Built around the decisions manufacturing teams actually make.</h2><p>See and understand risk, decide on a practical response, then act and verify—without turning the product into a catalogue of disconnected modules.</p></div><div className="experience-grid"><article className="experience-card"><p className="kicker">See & understand</p><h3>Supply Chain Control Tower and Supply Horizon</h3><p>Prioritize exposure and read coverage, receipts, shortage windows, and intervention dates on one planning view.</p><ProductFrame src="/product/supply-control-tower.png" width={1917} height={872} label="Control Tower" alt="Supply Chain Control Tower prioritizing critical risks and showing stale source evidence"/><Link href="/platform/supply-chain">Explore supply chain planning</Link></article><article className="experience-card"><p className="kicker">Decide</p><h3>Predictive Intelligence, Scenario Lab, and Recovery Workbench</h3><p>Test uncertainty and compare practical responses before changing the plan.</p><Link href="/platform/recovery-intelligence">Explore recovery intelligence</Link></article><article className="experience-card"><p className="kicker">Act & verify</p><h3>Action Center, Procurement, and Operations</h3><p>Route approved work to the teams that execute it, then replan from fresh evidence.</p><Link href="/platform/procurement">See governed execution</Link></article></div></div></section>
+const start = [
+  ["Send your files.", "Schedules, BOMs, stock and open orders, in the Excel you already use."],
+  ["See your plan.", "We load them and run your first plan with your team."],
+  ["Run a month alongside.", "Work the next schedule in GenuineGigs next to your current process and compare."],
+  ["Connect when it earns trust.", "Add factory mail, ERP and supplier email once the results hold."],
+];
 
-  <section className="chapter gigi"><div className="shell gigi-grid"><div className="gigi-copy"><p className="kicker">Gigi Manufacturing Companion</p><h2>Already watching. Ready when your team needs context.</h2><p>Gigi monitors operational change, brings attention to cases that need review, prepares briefings, follows commitments, and answers questions inside the active manufacturing context. Evidence governance and human authority remain visible throughout.</p><Link className="text-arrow" href="/gigi">Meet Gigi <ArrowRight size={15}/></Link></div><div className="scroll-image"><ProductFrame src="/product/gigi-contextual-answer.png" width={1917} height={880} label="Gigi · Evidence-governed case context" alt="Gigi answering what can be done for material MAT-0127 while the underlying recovery-plan comparison remains visible"/></div></div></section>
+export default function HomePage() {
+  const websiteStructuredData = { "@context": "https://schema.org", "@type": "WebSite", "@id": `${siteUrl}/#website`, url: `${siteUrl}/`, name: "GenuineGigs", publisher: { "@id": `${siteUrl}/#organization` } };
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteStructuredData) }} />
 
-  <section className="chapter"><div className="shell"><div className="chapter-head"><h2>Add intelligence above the systems you already run.</h2><p>ERP remains authoritative. GenuineGigs brings evidence from planning and factory systems into connected decision and execution workflows, then expands authority only after the data and process are trusted.</p></div><div className="flow-line">{["Files / Excel","Read-only connections","Shadow operation","Governed writes"].map(x=><span key={x}>{x}</span>)}</div><p style={{marginTop:30}}><Link className="text-arrow" href="/integrations">See the adoption path <ArrowRight size={15}/></Link></p></div></section>
+    <section className="hero">
+      <div className="shell">
+        <div className="hero-copy">
+          <p className="kicker">Supply chain planning and procurement for manufacturers</p>
+          <h1>Customers change the schedule. Your plan, suppliers and buyers keep up.</h1>
+          <p className="lead">GenuineGigs reads the schedules, emails and ERP data your factory already runs on. It shows which parts will run short and when, asks suppliers what they can really deliver, and puts every change in front of the buyer who has to act. Gigi, its AI assistant, answers questions across all of it.</p>
+          <div className="hero-actions"><Link className="button" href="/demo">Book a demo <ArrowRight size={16} aria-hidden="true" /></Link><a className="button button-quiet" href="#how-it-works">See how it works</a></div>
+        </div>
+        <div className="hero-shot"><ProductFrame priority shot="controlTower" label="Control Tower" /></div>
+      </div>
+    </section>
 
-  <section className="chapter" style={{background:"#eef1ed"}}><div className="shell"><div className="chapter-head"><h2>Governed intelligence for real factory decisions.</h2><p>Control stays visible at every step—from source freshness and permissions to approval, external execution, and recovery evidence.</p></div><div className="trust-grid">{trust.map(([Icon,title,copy])=><article className="trust-card" key={title as string}><Icon/><h3>{title as string}</h3><p>{copy as string}</p></article>)}</div><p style={{marginTop:34}}><Link className="text-arrow" href="/security-governance">Explore security and governance <ArrowRight size={15}/></Link></p></div></section>
+    <div className="proof-strip" aria-label="How a schedule change flows"><div className="proof-track">{[0, 1].flatMap(copy => strip.map(item => <span key={`${copy}-${item}`} aria-hidden={copy === 1 ? true : undefined}>{item}<i /></span>))}</div></div>
 
-  <section className="chapter"><div className="shell"><div className="chapter-head"><h2>Start with one workflow, not a transformation program.</h2><p>A focused pilot lets teams validate evidence, decisions, and responsibility before widening system authority.</p></div><div className="pilot-path">{[["Bring the problem","Choose one recurring planning or recovery workflow."],["Map the evidence","Identify the source data and gaps that matter."],["Run in shadow","Compare outputs without changing authoritative systems."],["Validate together","Review decisions with the people who own them."],["Expand carefully","Enable controlled writes only after trust is earned."]].map(([t,c])=><article className="pilot-step" key={t}><h3>{t}</h3><p>{c}</p></article>)}</div></div></section>
-  <CTASection/>
-</HomeMotion></>}
+    <section className="section tone-dark problem">
+      <div className="shell">
+        <div className="section-head"><h2>The schedule changes every month. Everything after it is done by hand.</h2><p>A revised schedule arrives as an email attachment. Someone retypes it, someone else checks stock, buyers chase suppliers by phone, and the shortage is found when the line stops waiting for a part.</p></div>
+        <div className="compare">
+          <div className="compare-side"><p className="kicker">Today</p><div className="flow-line">{["Email attachment", "Retyped into Excel", "Shortage found late", "Calls to suppliers", "Buyer hears last"].map(item => <span key={item}>{item}</span>)}</div></div>
+          <div className="compare-side is-better"><p className="kicker">With GenuineGigs</p><div className="flow-line">{["Schedule read", "Plan redone", "Shortage dated", "Suppliers asked", "Buyer acts"].map(item => <span key={item}>{item}</span>)}</div></div>
+        </div>
+      </div>
+    </section>
+
+    <Walkthrough title="Follow one schedule change from the customer's email to the supplier's delivery." steps={[...steps]} />
+
+    <section className="section tone-soft">
+      <div className="shell split">
+        <Reveal className="split-copy">
+          <p className="kicker gigi-kicker"><span className="gigi-dot" aria-hidden="true" />Gigi, the AI assistant</p>
+          <h2>Ask about anything in your factory. Get an answer you can check.</h2>
+          <p>Gigi reads the same schedules, plans, orders and supplier replies your team sees. It knows the page you are on, shows its working, links every figure to its record, and suggests changes for a person to confirm.</p>
+          <ul className="question-chips">{questions.map(question => <li key={question}>{question}</li>)}</ul>
+          <Link className="text-arrow" href="/gigi">Meet Gigi <ArrowRight size={15} aria-hidden="true" /></Link>
+        </Reveal>
+        <Reveal delay={80}><ProductFrame shot="gigiAnswer" label="Gigi · What problems might the latest customer schedule cause?" /></Reveal>
+      </div>
+    </section>
+
+    <section className="section">
+      <div className="shell">
+        <div className="section-head"><h2>Start from your Excel files. Connect the rest when you&apos;re ready.</h2><p>Planning files, factory mail, ERP connections and machine data all feed one picture of the factory. Your ERP stays the system of record.</p></div>
+        <div className="source-tiles">{sources.map(({ icon: Icon, title }) => <div className="source-tile" key={title}><Icon aria-hidden="true" /><strong>{title}</strong></div>)}</div>
+        <p className="after-grid"><Link className="text-arrow" href="/integrations">See data and integrations <ArrowRight size={15} aria-hidden="true" /></Link></p>
+      </div>
+    </section>
+
+    <section className="section tone-soft">
+      <div className="shell">
+        <div className="section-head"><h2>Software suggests. People decide.</h2></div>
+        <ul className="control-list">{controls.map(item => <li key={item}>{item}</li>)}</ul>
+        <p className="after-grid"><Link className="text-arrow" href="/security-governance">Security and governance <ArrowRight size={15} aria-hidden="true" /></Link></p>
+      </div>
+    </section>
+
+    <section className="section">
+      <div className="shell">
+        <div className="section-head"><h2>Start with one month of your own data.</h2></div>
+        <ol className="start-path">{start.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
+      </div>
+    </section>
+
+    <CTASection title="Bring one month's schedule." text="We'll show you what it means for your parts, suppliers and buyers." />
+  </>;
+}

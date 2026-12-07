@@ -1,5 +1,34 @@
 import type { Metadata } from "next";
-import { Activity, BadgeCheck, DatabaseZap, GitCompare, ScanSearch, Workflow } from "lucide-react";
-import { CapabilityPage } from "@/components/CapabilityPage";
-export const metadata:Metadata={title:"Platform | Manufacturing Decision & Execution",description:"One operational loop from trusted factory evidence to anticipated risk, practical recovery, governed action, and verified outcomes.",alternates:{canonical:"/platform"}};
-export default function Page(){return <CapabilityPage kicker="Platform overview" title="One operational loop from signal to verified recovery." description="Connect manufacturing evidence, anticipate uncertainty, detect exposure, compare feasible responses, coordinate approved action, and verify the result against fresh operational evidence." image="/product/supply-control-tower.png" imageAlt="GenuineGigs platform Control Tower showing prioritized material exposure and source evidence" outcomes={["Connect trusted evidence","Anticipate uncertainty","Detect dated exposure","Decide and act","Verify and learn"]} sectionTitle="Keep context intact across the whole decision." sectionCopy="The same material, case, source history, planning view, decision, approval, and outcome move across teams without being reconstructed at every handoff." capabilities={[{icon:DatabaseZap,title:"Connect",copy:"Bring planning and operational evidence together with lineage, freshness, and validation."},{icon:Activity,title:"Anticipate",copy:"Review expected and stress demand without silently replacing the approved plan."},{icon:ScanSearch,title:"Detect",copy:"Find supply, supplier, and production exposure by date and downstream commitment."},{icon:GitCompare,title:"Decide",copy:"Compare practical composite plans on the same operating snapshot."},{icon:Workflow,title:"Act",copy:"Route approved work into procurement and factory operations."},{icon:BadgeCheck,title:"Verify & learn",copy:"Replan from fresh events and retain only outcomes that were actually observed."}]} proofTitle="One case. Every responsible team." proofCopy="A supplier delay can start in planning, become a recovery decision, create procurement and operations work, and remain open until evidence shows the operation is stable." workflow={["Evidence is reconciled","Exposure is dated","Responses are compared","Authority approves","Work enters execution","Recovery is observed"]}/>}
+import { CardGrid, CTASection, PageHero, Statement } from "@/components/Blocks";
+import { Loop } from "@/components/Loop";
+import { productPages } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Product overview",
+  description: "One system from customer schedule to supplier delivery: demand, planning, suppliers, procurement and mail intake.",
+  alternates: { canonical: "/platform" },
+};
+
+const roles = [
+  { title: "Planners", text: "Publish the month's schedules and work the replan." },
+  { title: "Buyers", text: "Act on a single list of what to order, change or chase." },
+  { title: "Purchase managers", text: "Approve awards and changes, and see where money goes." },
+  { title: "Plant managers", text: "See what is at risk this month and who is on it." },
+  { title: "Admins", text: "Set roles, connect data and choose what runs automatically." },
+];
+
+export default function OverviewPage() {
+  return <>
+    <PageHero kicker="Product overview" title="One picture of the factory, from customer schedule to supplier delivery." text="Schedules, stock, BOMs, open orders, supplier replies and receipts live in one place. When one of them changes, the plan, the suppliers' asks and the buyers' work change with it." shot="home" shotLabel="Home" />
+    <section className="section" id="how-it-works">
+      <div className="shell split loop-split">
+        <div className="split-copy"><h2>Every change goes round the same loop.</h2><p>Mail and files bring in the customer&apos;s schedule. The plan works out what each part needs. Suppliers and buyers act on it, and their confirmations and receipts feed the next plan. Gigi reads every step, so any question has an answer.</p></div>
+        <Loop />
+      </div>
+    </section>
+    <CardGrid tone="soft" title="Five parts, one system." cards={productPages.map(page => ({ title: page.label, text: page.card, href: page.href }))} columns={5} />
+    <CardGrid title="Who uses it" cards={roles} columns={5} />
+    <Statement>Each person opens GenuineGigs to their own work, not a wall of dashboards.</Statement>
+    <CTASection />
+  </>;
+}

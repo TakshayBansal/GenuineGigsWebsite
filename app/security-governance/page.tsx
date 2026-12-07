@@ -1,5 +1,37 @@
 import type { Metadata } from "next";
-import { BadgeCheck, Database, Eye, KeyRound, ShieldCheck, UserCheck } from "lucide-react";
-import { CapabilityPage } from "@/components/CapabilityPage";
-export const metadata:Metadata={title:"Manufacturing AI Governance & Security",description:"Preserve system-of-record authority, evidence, permissions, approvals, source freshness, and controlled external writes in manufacturing workflows.",alternates:{canonical:"/security-governance"}};
-export default function Page(){return <CapabilityPage kicker="Security & Governance" title="Governed intelligence for real factory decisions." description="Use AI and decision support around consequential manufacturing work without weakening source authority, role boundaries, deterministic controls, approvals, or auditability." image="/product/action-center-recovery-plans.png" imageWidth={1917} imageHeight={876} imageAlt="Action Center comparing a recommended recovery plan with alternatives, evidence readiness, constraints, decision scores, protected quantity, and remaining exposure" outcomes={["ERP remains system of record","Human approval","Visible source freshness","Role and plant boundaries","Simulation before writes"]} sectionTitle="Clear answers to the questions operational leaders ask first." sectionCopy="Can AI change a PO? Who can see plant or financial data? What happens when evidence is stale? Can the workflow run in shadow mode? The controls are part of the operating model—not a disclaimer." capabilities={[{icon:Database,title:"Authoritative systems remain authoritative",copy:"GenuineGigs coordinates evidence, decisions, and work above existing systems of record."},{icon:UserCheck,title:"People approve consequences",copy:"Recommendations do not become purchasing or production authority."},{icon:Eye,title:"Freshness and unknowns stay visible",copy:"Missing, conflicting, or stale evidence remains a confirmation requirement."},{icon:KeyRound,title:"Scope follows responsibility",copy:"Plant, role, ownership, action, and financial boundaries constrain access and action."},{icon:ShieldCheck,title:"Control lives outside AI",copy:"Permissions, quantities, feasibility, state, and approvals remain deterministic and inspectable."},{icon:BadgeCheck,title:"Every effect is reconciled",copy:"External writes are separately controlled, recorded, and checked against their outcome."}]} proofTitle="Simulate, shadow, verify, then enable." proofCopy="Rollout can begin without live external effects. Authority expands only when source mappings, workflow behavior, responsibility, and reconciliation have been validated with the team." workflow={["Connect evidence read-only","Validate identity and freshness","Run planning in simulation","Operate in shadow mode","Review decisions with owners","Authorize controlled writes","Reconcile every outcome"]}/>}
+import { CardGrid, CTASection, PageHero, Statement } from "@/components/Blocks";
+
+export const metadata: Metadata = {
+  title: "Security and governance",
+  description: "Admin-managed roles, hidden prices, approvals for every order change, separate workspaces and controlled supplier email.",
+  alternates: { canonical: "/security-governance" },
+};
+
+const questions = [
+  ["Who can see what?", "Your admin decides what each role sees and does, and can create new roles. Each person is limited to their plants, and prices are hidden from roles that shouldn't see them."],
+  ["Can the AI change an order?", "No. Gigi and the planning engine prepare suggestions; a person with the right authority confirms every order and every order change."],
+  ["What reaches suppliers?", "Automatic emails run only once an admin approves them, with a weekly limit, a per-supplier opt-out and an emergency stop. A supplier's reply changes the plan by itself only when the email is verified as coming from that supplier; otherwise a person reviews it."],
+  ["What reaches our ERP?", "Nothing by default. Updates back to the ERP are switched on separately, and each one waits for approval."],
+  ["Is our data kept apart?", "Each company's data sits in its own workspace, separated by the database itself, not only by the application."],
+];
+
+export default function SecurityPage() {
+  return <>
+    <PageHero kicker="Security and governance" title="Your rules decide who sees what and what gets sent." text="GenuineGigs suggests, people decide. Your admin sets what each role can see and do, every change to an order waits for the right approval, and nothing reaches a supplier or your ERP without your say." shot="roles" shotLabel="Roles and access" />
+    <section className="section" id="how-it-works">
+      <div className="shell">
+        <div className="section-head"><h2>Five questions answered</h2></div>
+        <dl className="qa-list">{questions.map(([question, answer]) => <div key={question}><dt>{question}</dt><dd>{answer}</dd></div>)}</dl>
+      </div>
+    </section>
+    <CardGrid tone="soft" title="Also included" columns={5} cards={[
+      { title: "Single sign-on", text: "Sign in with your company login (OpenID Connect)." },
+      { title: "Audit log", text: "Every approval and change is recorded." },
+      { title: "AI spending limits", text: "Limits per question, per person and per workspace." },
+      { title: "Documents are data", text: "Text from emails and supplier documents is treated as information, never as instructions to the AI." },
+      { title: "Real reporting lines", text: "Each person's manager is set individually, so team views and reports follow your real reporting lines." },
+    ]} />
+    <Statement>Start read-only. Widen what GenuineGigs may do only when your team trusts the results.</Statement>
+    <CTASection />
+  </>;
+}
